@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Stackyard",
+      "hasCanvas": false,
+      "bodyTextLen": 203,
+      "bodyTextHash": "81483c66c0879d94a7067fb05870a0a07760493655abfd42e0dd5159aae3667a",
+      "bodyTextPrefix": "Stackyard Warming the table… Stackyard Drop, stack, and topple. ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Stackyard",
+      "hasCanvas": false,
+      "bodyTextLen": 150,
+      "bodyTextHash": "a9cb30dc60fcb8b64234986577e417f0191484ef0a3969f984a1ad69237bf41b",
+      "bodyTextPrefix": "Stackyard Warming the table… Stackyard Drop, stack, and topple. ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
