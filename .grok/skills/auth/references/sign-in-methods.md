@@ -32,7 +32,10 @@ Use **only** these three — no other method is supported:
   If sign-up/sign-in returns **"Invalid origin"**, do **not** disable CSRF and
   do **not** edit `server.ts`. The template's `trustedOrigins` already covers
   `*.grok-sandbox.com` and local loopback on port 8080 (`localhost` /
-  `127.0.0.1` / `[::1]`). Open the app at one of those origins (not a random
+  `127.0.0.1` / `[::1]`) — the Grok sandbox origins; platform behavior,
+  unchanged. (On your own machine this repo's dev server runs on **8088** per
+  the port map; the `dev` script's `--port` flag overrides `vite.config`'s
+  `server.port` locally.) Open the app at one of those origins (not a random
   host/port).
 
 Do **NOT** add or use anything else: no other social / OAuth providers (GitHub,
