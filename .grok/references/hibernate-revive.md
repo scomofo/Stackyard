@@ -15,7 +15,10 @@ This is the surrounding lifecycle behaviour.
   and **restore `startup.sh`** before verifying the preview.
 
 A revive with no `startup.sh` leaves nothing listening on `:8080`, so the user
-sees an empty preview pane.
+sees an empty preview pane. (Sandbox contract: in Grok's sandbox the preview
+proxy auto-discovers `0.0.0.0:8080` — platform behavior, unchanged. Local dev
+on your own machine runs on **8088** per the port map; the `dev` script's
+`--port` flag overrides `vite.config`'s `server.port`.)
 
 ## A `startup.sh` that satisfies the rules
 
