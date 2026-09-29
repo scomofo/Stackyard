@@ -82,6 +82,17 @@ export function exitStatusFromChild(code, signal) {
   return code ?? 1;
 }
 
+/**
+ * On Windows, `spawn` cannot execute `.cmd` shims (`vite`, `npm`) without a
+ * shell — a bare `spawn("vite")` dies with `ENOENT`. An absolute path must
+ * never go through one (cmd.exe would try to run `C:\Program Files\...` as a
+ * command), but this wrapper only ever spawns bare command names, so the
+ * platform flag is the whole decision.
+ */
+export function usesShell(platform = process.platform) {
+  return platform === "win32";
+}
+
 /** The workspace root (this file lives in `<root>/scripts/`). */
 export function projectRoot() {
   return dirname(dirname(fileURLToPath(import.meta.url)));
@@ -111,7 +122,7 @@ function main(argv) {
     process.exit(2);
   }
   const env = mergeAppEnv(readAppEnv(projectRoot()), process.env);
-  const child = spawn(command, args, { stdio: "inherit", env });
+  const child = spawn(command, args, { stdio: "inherit", env, shell: usesShell() });
   // The dev server is long-running and is stopped by signalling this wrapper.
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
     process.on(signal, () => child.kill(signal));
