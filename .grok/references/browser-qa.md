@@ -4,8 +4,11 @@
 capabilities and the depth judgment around it.
 
 Everything here runs **in the sandbox** against `http://127.0.0.1:8080` — it is
-**not** the user's Grok chat tab. Use whatever browser capability you have
-**yourself**, so quality beats curl-only.
+**not** the user's Grok chat tab. (In Grok's sandbox the preview proxy
+auto-discovers `0.0.0.0:8080` — platform behavior, unchanged. On your own
+machine this repo's dev server runs on **8088** per the port map; the `dev`
+script's `--port` flag overrides `vite.config`'s `server.port` locally.) Use
+whatever browser capability you have **yourself**, so quality beats curl-only.
 
 1. **Grok browser / computer-use / MCP browser tools**, if listed — open
    `http://127.0.0.1:8080`, glance at the UI, screenshot if supported.

@@ -26,7 +26,10 @@ The workspace ships a ready `vite.config.ts` and `tsconfig.json` — don't
 recreate them, and don't import a vendored `vite-tanstack-config` preset. The
 config:
 
-- binds the dev port `0.0.0.0:8080`;
+- binds the dev port `0.0.0.0:8080` (the sandbox contract — in Grok's sandbox the
+  preview proxy auto-discovers `0.0.0.0:8080`, platform behavior, unchanged; on
+  your own machine this repo's dev server runs on **8088** per the port map,
+  via the `dev` script's `--port` flag);
 - pins `vite preview` to loopback `127.0.0.1:8081`, so the built output can
   never be picked up as the user's live preview;
 - gates `nitro({ preset: "vercel" })` on `command === "build" || isPreview`, so
