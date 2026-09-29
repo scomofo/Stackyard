@@ -210,7 +210,10 @@ Wire `window.__controlsTest` from the game loop when `import.meta.env.DEV` or a
 ### 5c. Automated smoke (run it)
 
 Drive the §5b probe with the preinstalled **`agent-browser`** CLI — that is the
-first move, not a hand-written script. **A thrown `eval` exits non-zero; a
+first move, not a hand-written script. (All `8080` URLs below are the Grok
+sandbox dev server — the preview proxy auto-discovers `0.0.0.0:8080` in the
+sandbox, platform behavior, unchanged; on your own machine this repo's dev
+server runs on **8088** per the port map.) **A thrown `eval` exits non-zero; a
 merely falsy one does not**, so assert by throwing. Run it as one `batch` — one
 CLI call, not one per verb — taking JSON on stdin; `--bail` stops at the first
 failing step and exits non-zero.
