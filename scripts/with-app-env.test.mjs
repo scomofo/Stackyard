@@ -11,6 +11,7 @@ import {
   parseAppEnv,
   projectRoot,
   readAppEnv,
+  usesShell,
 } from "./with-app-env.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -125,4 +126,16 @@ test("the CLI still runs when invoked through a symlinked path", async () => {
     PRINT_FLAG,
   ]);
   assert.equal(stdout, "false");
+});
+
+test("the shell is used for bare commands on Windows only", () => {
+  // On Windows, bare `vite`/`npm` are .cmd shims that spawn(3) cannot execute
+  // without a shell — without this the wrapper dies with spawn vite ENOENT.
+  assert.equal(usesShell("win32"), true);
+  assert.equal(usesShell("linux"), false);
+  assert.equal(usesShell("darwin"), false);
+});
+
+test("the shell decision follows the current platform by default", () => {
+  assert.equal(usesShell(), process.platform === "win32");
 });
