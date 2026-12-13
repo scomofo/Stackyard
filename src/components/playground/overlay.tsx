@@ -9,6 +9,7 @@ import {
   usePlayground,
 } from "@/lib/playground/store";
 import { playDrop, unlockAudio } from "@/lib/playground/audio";
+import { allowsPlaygroundShortcut } from "@/lib/playground/shortcuts";
 
 const SHAPES: { kind: ShapeKind; label: string; icon: typeof Circle }[] = [
   { kind: "sphere", label: "Sphere", icon: Circle },
@@ -58,10 +59,7 @@ export function Overlay() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.isContentEditable)) {
-        return;
-      }
+      if (!allowsPlaygroundShortcut(event)) return;
       if (event.code === "Digit1") setKind("sphere");
       else if (event.code === "Digit2") setKind("box");
       else if (event.code === "Digit3") setKind("cylinder");
@@ -137,6 +135,7 @@ export function Overlay() {
                 variant="default"
                 size="toolbar"
                 disabled={full}
+                onClick={event => { if (event.detail === 0) drop(); }}
                 onPointerDown={startHold}
                 onPointerUp={stopHold}
                 onPointerLeave={stopHold}
